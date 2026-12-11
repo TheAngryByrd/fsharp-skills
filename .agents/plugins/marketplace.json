@@ -1,0 +1,12 @@
+{
+  "name": "fsharp-skills",
+  "plugins": [
+    {
+      "name": "fsharp-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fsharp-skills"
+      }
+    }
+  ]
+}

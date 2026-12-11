@@ -1,0 +1,12 @@
+{
+  "name": "fsharp-skills",
+  "owner": {
+    "name": "TheAngryByrd"
+  },
+  "plugins": [
+    {
+      "name": "fsharp-skills",
+      "source": "./plugins/fsharp-skills"
+    }
+  ]
+}

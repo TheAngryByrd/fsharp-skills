@@ -14,6 +14,7 @@ The template is a starting point. Replace its placeholders before distributing a
 The frontmatter `name` must match the skill directory name.
 
 The `plugins/fsharp-skills/skills/<skill-name>/SKILL.md` layout supports discovery by the [skills CLI](https://github.com/vercel-labs/skills).
+Claude Code and Codex use repository-root marketplaces that point to the same `plugins/fsharp-skills/` bundle as Devin.
 No npm package manifest is required. GitHub installation uses the published files, not uncommitted local skills.
 
 Keep general .NET reliability skills in [dotnet-reliability-skills](https://github.com/TheAngryByrd/dotnet-reliability-skills).

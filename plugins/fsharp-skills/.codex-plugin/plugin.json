@@ -1,0 +1,6 @@
+{
+  "name": "fsharp-skills",
+  "version": "0.1.0",
+  "description": "Agent skills for designing, writing, reviewing, and verifying F# code.",
+  "skills": "./skills/"
+}

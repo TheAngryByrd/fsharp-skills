@@ -40,6 +40,20 @@ Remove the existing repository-root plugin first. Devin rejects duplicate plugin
 Run `devin plugins install TheAngryByrd/fsharp-skills#plugins/fsharp-skills`. Start a new session and check that the skills appear.
 For organization or other managed installs, replace the root source with the subdirectory source in Devin Customize.
 
+## Install in Claude Code
+
+```sh
+claude plugin marketplace add TheAngryByrd/fsharp-skills
+claude plugin install fsharp-skills@fsharp-skills
+```
+
+## Install in Codex
+
+```sh
+codex plugin marketplace add TheAngryByrd/fsharp-skills
+codex plugin add fsharp-skills@fsharp-skills
+```
+
 ## Install with npx
 
 Install Node.js with npm to make `npx` available. Run this command from your project directory:
