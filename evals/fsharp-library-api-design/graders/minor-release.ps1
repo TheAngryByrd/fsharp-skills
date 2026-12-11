@@ -11,7 +11,7 @@ Import-Module (Join-Path $PSScriptRoot '../../lib/Grading.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'Dependencies.psm1') -Force
 
 $globalJson = Get-Content -Raw (Join-Path $PSScriptRoot 'global.json')
-$surfaceScript = Join-Path $PSScriptRoot '../../../skills/fsharp-signature-files/scripts/public-surface.ps1'
+$surfaceScript = Join-Path $PSScriptRoot '../../../plugins/fsharp-skills/skills/fsharp-signature-files/scripts/public-surface.ps1'
 $inputs = Join-Path $PSScriptRoot '../inputs'
 $consumers = 'Checkout', 'CheckoutCs'
 $expected = @{

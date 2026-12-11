@@ -14,7 +14,7 @@ Supported agents:
 - Each agent CLI that you test, installed, on `PATH`, and signed in.
 - `git`, to make each workspace a repository. Codex and opencode stop the project skill search at the repository root.
 - For rubric checks, Claude Code (`claude`) signed in, or another judge command. See [Rubric checks](#rubric-checks).
-- The prerequisites of the skill's graders. The `fsharp-native-aot` graders need the .NET 10 SDK, NuGet access, and the Native AOT toolchain. Use `-SkipNative` without the toolchain. The `fsharp-nullness-interop` graders need the .NET 10 SDK and NuGet access. The `fsharp-env-capabilities` `startup-settings` grader needs the .NET 10 SDK and NuGet access for the `Microsoft.Extensions` 10.0.0 packages. The `fsharp-library-api-design` graders need the .NET 10 SDK, and the `minor-release` grader runs `public-surface.ps1` from `skills/fsharp-signature-files`. Its grader tests need NuGet access.
+- The prerequisites of the skill's graders. The `fsharp-native-aot` graders need the .NET 10 SDK, NuGet access, and the Native AOT toolchain. Use `-SkipNative` without the toolchain. The `fsharp-nullness-interop` graders need the .NET 10 SDK and NuGet access. The `fsharp-env-capabilities` `startup-settings` grader needs the .NET 10 SDK and NuGet access for the `Microsoft.Extensions` 10.0.0 packages. The `fsharp-library-api-design` graders need the .NET 10 SDK, and the `minor-release` grader runs `public-surface.ps1` from `plugins/fsharp-skills/skills/fsharp-signature-files`. Its grader tests need NuGet access.
 
 > [!CAUTION]
 > The runner starts agents without permission prompts: `--dangerously-skip-permissions`, `--sandbox danger-full-access`, and `--auto`. An agent can run any command as your user. Run evals only on a machine or container that you trust with that access.
@@ -29,7 +29,7 @@ Parameters:
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `-Skill` | required | Skill name. The runner reads `skills/<skill>/` and `evals/<skill>/evals.json`. |
+| `-Skill` | required | Skill name. The runner reads `plugins/fsharp-skills/skills/<skill>/` and `evals/<skill>/evals.json`. |
 | `-Target` | `claude` | One or more `agent[:model]` values. The model text goes to the agent's model option unchanged. |
 | `-Task` | all | Task IDs from `evals.json`. |
 | `-Mode` | `both` | `with`, `without`, or `both`. |
@@ -138,7 +138,7 @@ The runner records the exact model in `resolvedModel`:
 
 Name the exact model of each target in each result table, issue comment, and pull request description that reports eval results. Use `resolvedModel`, not the target label alone.
 
-The runner also records `skill`, `startedAt` (UTC), `skillCommit` (`git rev-parse HEAD`), and `skillDirty` in each `run.json`. The runner reads `skillCommit` and `skillDirty` again for each run, just before the agent starts, so a change during a long batch shows in the runs that follow it. `skillDirty` is `true` when `git status --porcelain` prints a line for `skills/<skill>`, `evals/<skill>`, or `evals/lib`. These paths hold the skill, its tasks and graders, and the shared runner and grader code. `grade-evals.ps1` keeps these fields, so a result folder that you grade again keeps the commit of its runs.
+The runner also records `skill`, `startedAt` (UTC), `skillCommit` (`git rev-parse HEAD`), and `skillDirty` in each `run.json`. The runner reads `skillCommit` and `skillDirty` again for each run, just before the agent starts, so a change during a long batch shows in the runs that follow it. `skillDirty` is `true` when `git status --porcelain` prints a line for `plugins/fsharp-skills/skills/<skill>`, `evals/<skill>`, or `evals/lib`. These paths hold the skill, its tasks and graders, and the shared runner and grader code. `grade-evals.ps1` keeps these fields, so a result folder that you grade again keeps the commit of its runs.
 
 ### Build the page
 
@@ -161,7 +161,7 @@ The workflow `.github/workflows/eval-dashboard.yml` runs on manual dispatch and 
 - `evals/run-evals.ps1`
 - `evals/tests/**`
 - `evals/*/evals.json`
-- `skills/*/SKILL.md`
+- `plugins/fsharp-skills/skills/*/SKILL.md`
 - `.github/workflows/eval-dashboard.yml`
 
 It runs `evals/tests/Dashboard.Tests.ps1` and `evals/tests/Metrics.Tests.ps1`, builds the page, and deploys it with GitHub Pages.

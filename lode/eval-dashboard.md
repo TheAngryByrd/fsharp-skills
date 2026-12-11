@@ -6,7 +6,7 @@ The eval dashboard is a static page. For each skill, task, and target, it compar
 
 - A maintainer exports one result folder to `evals/results/<skill>/<run-id>.json` and commits it. The result sets are the only source of dashboard data.
 - `evals/dashboard/build-dashboard.ps1` reads the result sets, the `evals/*/evals.json` files, and the `description` of each `SKILL.md`. It writes `data.js` and copies the page files.
-- `.github/workflows/eval-dashboard.yml` runs `Dashboard.Tests.ps1` and `Metrics.Tests.ps1`, builds the page, and deploys it to GitHub Pages. It runs on a push to `master` that changes one of: `evals/results/**`, `evals/dashboard/**`, `evals/lib/**`, `evals/export-results.ps1`, `evals/run-evals.ps1`, `evals/tests/**`, `evals/*/evals.json`, `skills/*/SKILL.md`, `.github/workflows/eval-dashboard.yml`. The `Documented workflow triggers` test keeps this list and `evals/README.md` in step with the workflow.
+- `.github/workflows/eval-dashboard.yml` runs `Dashboard.Tests.ps1` and `Metrics.Tests.ps1`, builds the page, and deploys it to GitHub Pages. It runs on a push to `master` that changes one of: `evals/results/**`, `evals/dashboard/**`, `evals/lib/**`, `evals/export-results.ps1`, `evals/run-evals.ps1`, `evals/tests/**`, `evals/*/evals.json`, `plugins/fsharp-skills/skills/*/SKILL.md`, `.github/workflows/eval-dashboard.yml`. The `Documented workflow triggers` test keeps this list and `evals/README.md` in step with the workflow.
 - `evals/results/` has no result sets until the first export. The page then lists each skill with "No results yet".
 
 ```mermaid
@@ -61,7 +61,7 @@ A comparison key is skill, task, target, exact model, and run ID. Runs of one ta
 - The pass-rate delta is rounded to 4 decimals before the comparison. Without it, 0.9 minus 0.8 is below 0.10 in floating point.
 - The latest comparison is the result set with the highest run ID. Run IDs are `yyyyMMdd-HHmmss`, so text order is time order. The export and `Read-ResultSet` reject any other form.
 - The page builds all DOM nodes with `textContent` and `createElement`. Check text is untrusted and never goes through `innerHTML`.
-- `Get-SkillProvenance` (`evals/lib/Agents.psm1`) reads `skillCommit` and `skillDirty` for each run, just before the agent starts. `skillDirty` covers `skills/<skill>`, `evals/<skill>`, and `evals/lib`. A regrade keeps the original `skillCommit`, so a changed grader shows in `skillDirty` only for new runs.
+- `Get-SkillProvenance` (`evals/lib/Agents.psm1`) reads `skillCommit` and `skillDirty` for each run, just before the agent starts. `skillDirty` covers `plugins/fsharp-skills/skills/<skill>`, `evals/<skill>`, and `evals/lib`. A regrade keeps the original `skillCommit`, so a changed grader shows in `skillDirty` only for new runs.
 - `Write-FileAtomic` writes the result set to a temporary file in the same folder and moves it over the target. A failed or interrupted export keeps the previous file.
 - An export of the same folder writes the same bytes: runs are sorted, there is no generation time, and dates are ISO 8601 UTC. `Format-IsoUtc` formats every date with the invariant culture, because a custom format uses the current culture (the time separator is a dot in `fi-FI` and the year is 2569 in `th-TH`).
 - `ConvertFrom-Json` turns ISO dates into `DateTime`. `ConvertTo-IsoUtc` converts them back, so `grade-evals.ps1` can rewrite `run.json` without a change of instant.

@@ -29,7 +29,7 @@ Import-Module (Join-Path $PSScriptRoot 'lib/Agents.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'lib/Results.psm1') -Force
 
 $repo = Split-Path $PSScriptRoot
-$skillDir = Join-Path $repo "skills/$Skill"
+$skillDir = Join-Path $repo "plugins/fsharp-skills/skills/$Skill"
 $evalDir = Join-Path $PSScriptRoot $Skill
 $evalFile = Join-Path $evalDir 'evals.json'
 if (-not (Test-Path (Join-Path $skillDir 'SKILL.md'))) { throw "Skill not found: $skillDir" }

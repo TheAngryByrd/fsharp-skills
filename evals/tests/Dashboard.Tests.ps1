@@ -251,7 +251,7 @@ try {
         Assert-Equal 0 @($apart.skills[0].tasks[0].targets | Where-Object { $_.target -ne 'codex' -and $_.superseded }).Count 'a newer result set of another target supersedes nothing'
     }
 
-    $catalog = @(Get-SkillCatalog -EvalsRoot $evals -SkillsRoot (Join-Path (Split-Path $evals) 'skills'))
+    $catalog = @(Get-SkillCatalog -EvalsRoot $evals -SkillsRoot (Join-Path (Split-Path $evals) 'plugins/fsharp-skills/skills'))
     $sets = @(Get-ChildItem (Join-Path $fixtures 'results') -Filter '*.json' -Recurse | ForEach-Object { Read-ResultSet $_.FullName })
     $data = New-DashboardData -Catalog $catalog -ResultSets $sets -Commit 'abc' -GeneratedAt '2026-11-03T00:00:00Z'
     $names = @($data.skills | ForEach-Object skill)
@@ -638,8 +638,8 @@ try {
     Test-Case 'provenance is read for each run' {
         Import-Module (Join-Path $evals 'lib/Agents.psm1') -Force
         $repo = Join-Path $root 'prov-repo'
-        foreach ($dir in 'skills/demo', 'evals/demo', 'evals/lib', 'evals/other') { New-Item -ItemType Directory -Force -Path (Join-Path $repo $dir) | Out-Null }
-        foreach ($file in 'skills/demo/SKILL.md', 'evals/demo/evals.json', 'evals/lib/x.psm1', 'evals/other/x.txt') { Set-Content (Join-Path $repo $file) 'v1' }
+        foreach ($dir in 'plugins/fsharp-skills/skills/demo', 'evals/demo', 'evals/lib', 'evals/other') { New-Item -ItemType Directory -Force -Path (Join-Path $repo $dir) | Out-Null }
+        foreach ($file in 'plugins/fsharp-skills/skills/demo/SKILL.md', 'evals/demo/evals.json', 'evals/lib/x.psm1', 'evals/other/x.txt') { Set-Content (Join-Path $repo $file) 'v1' }
         function Invoke-Git { git -C $repo -c user.name=tester -c user.email=tester@example.com -c commit.gpgsign=false @args 2>&1 | Out-Null }
         Invoke-Git init -q
         Invoke-Git add -A
@@ -648,7 +648,7 @@ try {
         $clean = Get-SkillProvenance -Repo $repo -Skill demo
         Assert-Equal $first $clean.SkillCommit 'provenance names the head commit'
         Assert-Equal $false $clean.SkillDirty 'a clean tree is not dirty'
-        foreach ($file in 'skills/demo/SKILL.md', 'evals/demo/evals.json', 'evals/lib/x.psm1') {
+        foreach ($file in 'plugins/fsharp-skills/skills/demo/SKILL.md', 'evals/demo/evals.json', 'evals/lib/x.psm1') {
             Set-Content (Join-Path $repo $file) 'v2'
             Assert-Equal $true (Get-SkillProvenance -Repo $repo -Skill demo).SkillDirty "a change to $file makes the run dirty"
             Invoke-Git checkout -- $file

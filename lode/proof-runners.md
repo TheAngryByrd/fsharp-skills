@@ -1,6 +1,6 @@
 # Proof runners
 
-Each skill with a proof runner keeps it under `skills/<skill>/scripts/`. The general proof rules are in [practices](practices.md). This file records the contract of each runner.
+Each skill with a proof runner keeps it under `plugins/fsharp-skills/skills/<skill>/scripts/`. The general proof rules are in [practices](practices.md). This file records the contract of each runner.
 
 ## IWSAM and environment capabilities
 
@@ -109,7 +109,7 @@ The runner checks each outcome in `Proofs.fsx` and fails on a mismatch. It also 
 
 ## Serialization
 
-`Serialization.fsx` compares each System.Text.Json and FSharp.SystemTextJson 1.4.36 result with an expected value and exits with code 1 on a mismatch. It also runs one Thoth.Json.System.Text.Json 0.5.0 decoder and encoder. The references in `skills/fsharp-serialization/references/` quote these results, so update the references when a package upgrade changes a result.
+`Serialization.fsx` compares each System.Text.Json and FSharp.SystemTextJson 1.4.36 result with an expected value and exits with code 1 on a mismatch. It also runs one Thoth.Json.System.Text.Json 0.5.0 decoder and encoder. The references in `plugins/fsharp-skills/skills/fsharp-serialization/references/` quote these results, so update the references when a package upgrade changes a result.
 
 ## Idiom review
 
@@ -132,7 +132,7 @@ The `fsharp-verify-api` runner lists Expecto 10 and 11, `FSharp.Core`, and exten
 A lookup that the skill recommends must exit 0 when a member is missing, because the eval runner counts each non-zero `dotnet fsi` call as a failed build. See [eval effort metrics](eval-effort-metrics.md).
 
 ```powershell
-pwsh ./skills/fsharp-verify-api/scripts/run.ps1
+pwsh ./plugins/fsharp-skills/skills/fsharp-verify-api/scripts/run.ps1
 ```
 
 ```mermaid

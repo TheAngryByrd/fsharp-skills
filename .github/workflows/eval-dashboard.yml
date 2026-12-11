@@ -11,7 +11,7 @@ on:
       - 'evals/run-evals.ps1'
       - 'evals/tests/**'
       - 'evals/*/evals.json'
-      - 'skills/*/SKILL.md'
+      - 'plugins/fsharp-skills/skills/*/SKILL.md'
       - '.github/workflows/eval-dashboard.yml'
   workflow_dispatch:
 
