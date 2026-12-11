@@ -27,7 +27,7 @@ if (-not $commit -and (Get-Command git -CommandType Application -ErrorAction Sil
 $repoUrl = 'https://github.com/TheAngryByrd/fsharp-skills'
 if ($env:GITHUB_SERVER_URL -and $env:GITHUB_REPOSITORY) { $repoUrl = "$($env:GITHUB_SERVER_URL.TrimEnd('/'))/$($env:GITHUB_REPOSITORY)" }
 
-$catalog = @(Get-SkillCatalog -EvalsRoot $evals -SkillsRoot (Join-Path $repo 'skills'))
+$catalog = @(Get-SkillCatalog -EvalsRoot $evals -SkillsRoot (Join-Path $repo 'plugins/fsharp-skills/skills'))
 $sets = @()
 if (Test-Path $ResultsRoot) {
     $sets = @(Get-ChildItem -Path $ResultsRoot -Filter '*.json' -Recurse -File | Sort-Object FullName | ForEach-Object { Read-ResultSet $_.FullName })

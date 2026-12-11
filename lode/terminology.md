@@ -20,7 +20,7 @@
 - Failed build call - A shell command that runs `dotnet build`, `dotnet test`, `dotnet run`, or `dotnet fsi`. It also exits with a non-zero code or prints an `error FS<number>` line. [evals/README.md "Effort metrics"](../evals/README.md#effort-metrics) gives the parse rules.
 - Fault injection - A grader step that calls the agent's code with failing input (empty input, missing key, failed dependency) and checks that each failure returns an `Error` that names its cause.
 - Failure path - The code path that runs when a call can fail. A silent failure path crashes at runtime or hides the failure behind a default.
-- Public surface - The sorted list of exported types and public members of a built assembly, as `skills/fsharp-signature-files/scripts/public-surface.ps1` prints it.
+- Public surface - The sorted list of exported types and public members of a built assembly, as `plugins/fsharp-skills/skills/fsharp-signature-files/scripts/public-surface.ps1` prints it.
 - Probe consumer - A small project that a grader builds against the agent's library. A control probe must build; a must-fail probe must not compile.
 - Settings DTO - A `[<CLIMutable>]` record that the configuration binder fills. Only the composition root reads it. A parse function turns it into the validated settings type.
 - Composition root - The startup code that reads configuration, builds the container, and builds the env. It is the only code that can use `IOptions<T>` or `IConfiguration`.
@@ -42,7 +42,7 @@ Use these terms consistently in the Lode, `evals/README.md`, and skill documenta
 Example proof-script invocation:
 
 ```powershell
-dotnet fsi ./skills/<skill-name>/scripts/<proof-name>.fsx
+dotnet fsi ./plugins/fsharp-skills/skills/<skill-name>/scripts/<proof-name>.fsx
 ```
 
 ```mermaid

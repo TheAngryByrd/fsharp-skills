@@ -639,7 +639,7 @@ function Get-SkillProvenance {
     if (Get-Command git -CommandType Application -ErrorAction SilentlyContinue) {
         $head = git -C $Repo rev-parse HEAD 2>$null
         if ($LASTEXITCODE -eq 0) { $commit = "$head".Trim() }
-        $dirty = [bool](git -C $Repo status --porcelain -- "skills/$Skill" "evals/$Skill" 'evals/lib' 2>$null)
+        $dirty = [bool](git -C $Repo status --porcelain -- "plugins/fsharp-skills/skills/$Skill" "evals/$Skill" 'evals/lib' 2>$null)
     }
     [pscustomobject]@{ SkillCommit = $commit; SkillDirty = $dirty }
 }

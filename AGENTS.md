@@ -5,7 +5,7 @@ Preserve exact commands, identifiers, paths, and quoted source text.
 
 ## Skill creation
 
-Before creating or changing a skill, read [skills/README.md](skills/README.md).
+Before creating or changing a skill, read [skills/README.md](plugins/fsharp-skills/skills/README.md).
 Use the [Agent Skills specification](https://agentskills.io/specification), linked from https://agentskills.io/home, for skill format requirements.
 
 ## Repository README maintenance

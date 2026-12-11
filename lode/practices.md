@@ -9,11 +9,11 @@ This file covers how to package, verify, and publish a skill. Related Lode files
 
 ## Format
 
-Use [skills/README.md](../skills/README.md) and the [Agent Skills specification](https://agentskills.io/specification) when creating skills.
+Use [skills/README.md](../plugins/fsharp-skills/skills/README.md) and the [Agent Skills specification](https://agentskills.io/specification) when creating skills.
 The template is a starting point. Replace its placeholders before distributing a skill.
 The frontmatter `name` must match the skill directory name.
 
-The `skills/<skill-name>/SKILL.md` layout supports discovery by the [skills CLI](https://github.com/vercel-labs/skills).
+The `plugins/fsharp-skills/skills/<skill-name>/SKILL.md` layout supports discovery by the [skills CLI](https://github.com/vercel-labs/skills).
 No npm package manifest is required. GitHub installation uses the published files, not uncommitted local skills.
 
 Keep general .NET reliability skills in [dotnet-reliability-skills](https://github.com/TheAngryByrd/dotnet-reliability-skills).
@@ -48,7 +48,7 @@ Successful example execution does not assert the printed runtime outcomes. Compa
 Example format check, when `skills-ref` is installed:
 
 ```powershell
-skills-ref validate ./skills/<skill-name>
+skills-ref validate ./plugins/fsharp-skills/skills/<skill-name>
 ```
 
 This command checks the format. Run the bundled proof scripts separately to verify behavior.
